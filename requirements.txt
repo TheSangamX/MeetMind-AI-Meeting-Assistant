@@ -1,0 +1,35 @@
+# ── MeetMind ── requirements.txt ─────────────────────────────────────────────
+# Python >= 3.12
+
+# ── Audio / Video input ──────────────────────────────────────────────────────
+yt-dlp                     # Download audio from YouTube URLs
+                           # FFmpeg binary must be installed separately (winget install ffmpeg)
+
+# ── Speech-to-Text ───────────────────────────────────────────────────────────
+groq                       # Groq Whisper API (whisper-large-v3-turbo / whisper-large-v3)
+requests                   # Sarvam AI API calls (Hindi / Hinglish)
+openai-whisper             # Local Whisper (offline)        ⚠️ remove before deployment
+torch                      # PyTorch backend for Whisper    ⚠️ remove before deployment
+
+# ── LLM Orchestration (LangChain + Groq) ─────────────────────────────────────
+langchain
+langchain-core
+langchain-groq             # Groq gpt-oss models for summary and extraction
+langchain-text-splitters   # Split long transcripts into chunks
+tiktoken                   # Count tokens to stay under Groq's limits
+
+# ── RAG Pipeline ─────────────────────────────────────────────────────────────
+langchain-google-genai     # Gemini embeddings (gemini-embedding-001)
+langchain-chroma           # LangChain <-> Chroma bridge
+chromadb                   # Vector store
+
+# ── Streamlit UI ─────────────────────────────────────────────────────────────
+streamlit
+watchdog                   # Faster auto-reload while coding
+
+# ── Export ───────────────────────────────────────────────────────────────────
+fpdf2                      # PDF generation
+
+# ── Utilities ────────────────────────────────────────────────────────────────
+python-dotenv              # Load API keys from .env
+tqdm                       # Progress bars in the terminal
