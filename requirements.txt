@@ -1,35 +1,35 @@
 # ── MeetMind ── requirements.txt ─────────────────────────────────────────────
-# Python >= 3.12
+# Python >= 3.12  ·  FFmpeg must be installed separately (Windows: winget install ffmpeg)
 
 # ── Audio / Video input ──────────────────────────────────────────────────────
-yt-dlp                     # Download audio from YouTube URLs
-                           # FFmpeg binary must be installed separately (winget install ffmpeg)
+yt-dlp[default]            # YouTube download + JS challenge solver (needs Deno installed)
+pydub                      # Convert to 16 kHz mono WAV and split into chunks
+audioop-lts; python_version >= "3.13"   # pydub needs this on Python 3.13+
 
 # ── Speech-to-Text ───────────────────────────────────────────────────────────
-groq                       # Groq Whisper API (whisper-large-v3-turbo / whisper-large-v3)
-requests                   # Sarvam AI API calls (Hindi / Hinglish)
-openai-whisper             # Local Whisper (offline)        ⚠️ remove before deployment
-torch                      # PyTorch backend for Whisper    ⚠️ remove before deployment
+groq                       # Groq Whisper API (default English engine)
+requests                   # Sarvam AI API calls (Hinglish / Hindi)
+openai-whisper             # Local Whisper (optional, ENGLISH_ENGINE=local)  ⚠️ remove before deployment
 
-# ── LLM Orchestration (LangChain + Groq) ─────────────────────────────────────
-langchain
-langchain-core
-langchain-groq             # Groq gpt-oss models for summary and extraction
+# ── LLM (LangChain + Groq) ───────────────────────────────────────────────────
+langchain                  # init_chat_model
+langchain-core             # prompts, parsers, runnables
+langchain-groq             # Groq gpt-oss models for summary, extraction and RAG
 langchain-text-splitters   # Split long transcripts into chunks
-tiktoken                   # Count tokens to stay under Groq's limits
 
-# ── RAG Pipeline ─────────────────────────────────────────────────────────────
-langchain-google-genai     # Gemini embeddings (gemini-embedding-001)
+# ── RAG pipeline ─────────────────────────────────────────────────────────────
 langchain-chroma           # LangChain <-> Chroma bridge
-chromadb                   # Vector store
+chromadb                   # In-memory vector store
+langchain-huggingface      # Local embeddings (default, EMBEDDING_PROVIDER=huggingface)
+sentence-transformers      # Runs the all-MiniLM-L6-v2 embedding model
+langchain-google-genai     # Gemini embeddings (optional, EMBEDDING_PROVIDER=gemini)
 
 # ── Streamlit UI ─────────────────────────────────────────────────────────────
 streamlit
 watchdog                   # Faster auto-reload while coding
 
 # ── Export ───────────────────────────────────────────────────────────────────
-fpdf2                      # PDF generation
+fpdf2                      # PDF report (coming on Friday)
 
 # ── Utilities ────────────────────────────────────────────────────────────────
 python-dotenv              # Load API keys from .env
-tqdm                       # Progress bars in the terminal

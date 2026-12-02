@@ -9,5 +9,19 @@ wheels/
 # Virtual environments
 .venv
 
+# Secrets — never commit these
 .env
+.streamlit/secrets.toml
+.claude/settings.local.json
+
+# App-generated files (audio, temp files, vector databases)
 downloads/
+temp_audio/
+vector_db/
+chroma_db/
+
+# Editor / OS clutter
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

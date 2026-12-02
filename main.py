@@ -9,25 +9,38 @@ from utils.audio_processor import process_input
 load_dotenv()
 
 
-def run_pipeline(source: str, language: str = "english") -> dict:
-    """Run the full MeetMind pipeline on a YouTube URL or a local audio/video file."""
-    print("Starting MeetMind...")
+def run_pipeline(source: str, language: str = "english", on_step=None) -> dict:
+    """
+    Run the full MeetMind pipeline on a YouTube URL or a local audio/video file.
+    on_step (optional): a function(step_number, message) the UI uses to show progress.
+    """
+
+    def report(step: int, message: str):
+        """Print progress, and tell the UI too if it gave us an on_step function."""
+        print(message)
+        if on_step:
+            on_step(step, message)
 
     # 1. Audio → 16 kHz mono WAV chunks
+    report(1, "Preparing audio...")
     chunks = process_input(source)
 
     # 2. Chunks → one transcript
+    report(2, f"Transcribing {len(chunks)} audio chunk(s)...")
     transcript = transcribe_all(chunks, language)
     print(f"Raw transcript (first 300 characters): {transcript[:300]}")
 
     # 3. Title + summary
+    report(3, "Writing the title and summary...")
     title = generate_title(transcript)
     summary = summarize(transcript)
 
     # 4. Action items, decisions and open questions (one call per transcript part)
+    report(4, "Extracting action items, decisions and questions...")
     insights = extract_all(transcript)
 
     # 5. Vector store + RAG chain for "chat with your meeting"
+    report(5, "Preparing chat with your meeting...")
     rag_chain = build_rag_chain(transcript)
 
     return {
