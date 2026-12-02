@@ -25,3 +25,4 @@ chroma_db/
 .DS_Store
 Thumbs.db
 *.log
+uv.lock

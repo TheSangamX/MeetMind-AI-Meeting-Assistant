@@ -1,7 +1,7 @@
 [project]
 name = "meetmind"
 version = "0.1.0"
-description = "Add your description here"
+description = "AI meeting assistant: transcript, summary, action items and RAG chat"
 readme = "README.md"
 authors = [
     { name = "Sangam Gupta", email = "thesangamx.dev@gmail.com" }
@@ -25,16 +25,9 @@ dependencies = [
     "requests>=2.34.2",
     "sentence-transformers>=6.3.0",
     "streamlit>=1.68.0",
-    "tiktoken>=0.14.0",
-    "torch>=2.15.0",
-    "tqdm>=4.70.1",
     "watchdog>=7.1.1",
     "yt-dlp[default]>=2026.11.23",
 ]
 
-[project.scripts]
-meetmind = "meetmind:main"
-
-[build-system]
-requires = ["uv_build>=0.13.8,<0.14.0"]
-build-backend = "uv_build"
+[tool.uv]
+package = false
