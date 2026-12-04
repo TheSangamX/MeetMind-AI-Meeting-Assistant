@@ -2,7 +2,7 @@ import html
 import os
 import re
 import uuid
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 import streamlit as st
 
@@ -99,6 +99,22 @@ def friendly_error(error: Exception) -> str:
     if "File not found" in msg:
         return "The file could not be found."
     return f"Something went wrong: {msg}"
+
+
+def local_time_label() -> str:
+    """
+    Current date and time in the user's own timezone, read from their browser.
+    Falls back to UTC if the browser does not share it.
+    """
+    offset_minutes = st.context.timezone_offset   # e.g. -345 for Nepal (UTC+5:45), -330 for India
+    tz_name = st.context.timezone                 # e.g. "Asia/Kathmandu"
+
+    if offset_minutes is None:
+        return datetime.now(timezone.utc).strftime("%d %b %Y, %I:%M %p") + " UTC"
+
+    local_tz = timezone(-timedelta(minutes=offset_minutes))
+    label = datetime.now(local_tz).strftime("%d %b %Y, %I:%M %p")
+    return f"{label} ({tz_name})" if tz_name else label
 
 
 def build_report(result: dict) -> str:
@@ -221,7 +237,7 @@ if "result" not in st.session_state:
             progress.progress(1.0)
             status.update(label="Analysis complete!", state="complete", expanded=False)
 
-        result["created_at"] = datetime.now().strftime("%d %b %Y, %I:%M %p")
+        result["created_at"] = local_time_label()
         result["language"] = language
         st.session_state.result = result
         st.session_state.messages = []

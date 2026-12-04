@@ -8,9 +8,18 @@
 ![Groq](https://img.shields.io/badge/Groq-Whisper%20%2B%20gpt--oss-F55036)
 ![Chroma](https://img.shields.io/badge/Chroma-Vector%20DB-6E56CF)
 
-🔗 **Live demo:** _coming soon_
+## 🔗 [Live demo → thesangamx-meetmind-ai-meeting-assistant.streamlit.app](https://thesangamx-meetmind-ai-meeting-assistant.streamlit.app)
 
-<!-- Add a screenshot of the app here: ![MeetMind screenshot](assets/screenshot.png) -->
+> On the live demo, please **upload an audio/video file** (YouTube links work when running locally — see *Known limitations* below).
+
+![MeetMind results page](assets/screenshot.png)
+
+<details>
+<summary>📋 See a generated summary</summary>
+
+![MeetMind summary](assets/summary.png)
+
+</details>
 
 ---
 
@@ -179,6 +188,14 @@ uv run python -m core.rag_engine downloads/chunk_0.wav "question 1" "question 2"
 - **No mixing between meetings** — each meeting gets its own Chroma collection with a unique name.
 - **Lazy imports** — local Whisper and each embedding provider are imported only when used, so the cloud version does not need heavy packages like torch for Whisper.
 - **Grounded answers** — the RAG prompt only allows answers from the transcript and returns *"I could not find this information"* otherwise.
+
+---
+
+## ⚠️ Known limitations
+
+- **YouTube on the cloud:** YouTube blocks downloads from data-center servers (like Streamlit Cloud), so YouTube links work when you run MeetMind on your own computer. On the live demo, please upload the file instead — the app shows a clear message instead of crashing.
+- **Free-tier limits:** Groq's free tier has per-minute and per-day token limits, so very long meetings take longer, and heavy use can hit the daily limit.
+- **App sleep:** the free Streamlit Cloud app sleeps after a period without visitors and takes a few seconds to wake up.
 
 ---
 
