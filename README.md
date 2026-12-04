@@ -81,7 +81,7 @@ flowchart LR
 | Speech-to-text | Groq Whisper API · Sarvam AI (Saaras v3) · local Whisper (optional) |
 | LLM | Groq `openai/gpt-oss-20b` via LangChain `init_chat_model` |
 | Orchestration | LangChain LCEL, prompt templates, Pydantic structured output |
-| Embeddings | HuggingFace `all-MiniLM-L6-v2` (default) · Gemini `gemini-embedding-001` (optional) |
+| Embeddings | HuggingFace `all-MiniLM-L6-v2` (local default) · Gemini `gemini-embedding-001` (used on the cloud) |
 | Vector DB | Chroma (in-memory, one collection per meeting) |
 | UI | Streamlit |
 
@@ -102,7 +102,8 @@ meetmind/
 ├── utils/
 │   └── audio_processor.py  # YouTube download, 16 kHz mono WAV, 10-min chunks
 ├── .streamlit/config.toml  # dark theme + upload limit
-├── requirements.txt
+├── requirements.txt        # cloud dependencies (Streamlit Community Cloud)
+├── packages.txt            # system packages for the cloud (FFmpeg)
 └── pyproject.toml
 ```
 
@@ -120,7 +121,7 @@ meetmind/
 ```bash
 git clone https://github.com/TheSangamX/MeetMind-AI-Meeting-Assistant.git
 cd MeetMind-AI-Meeting-Assistant
-uv sync                              # or: pip install -r requirements.txt
+uv sync                              # installs everything from pyproject.toml
 ```
 
 ### 3. Add your API keys

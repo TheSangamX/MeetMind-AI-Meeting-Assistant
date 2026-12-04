@@ -1,4 +1,5 @@
 import os
+import subprocess
 
 import yt_dlp
 from pydub import AudioSegment
@@ -24,11 +25,24 @@ def download_youtube_audio(url: str) -> str:
 
 
 def convert_to_wav(input_path: str) -> str:
-    """Convert any audio/video file to a 16 kHz mono WAV file."""
+    """
+    Convert any audio/video file to a 16 kHz mono 16-bit WAV file.
+    FFmpeg does the work directly on disk, so even long recordings use very little RAM
+    (loading a 30-min file with pydub needed ~2 GB; FFmpeg needs ~50 MB).
+    """
     output_path = os.path.splitext(input_path)[0] + "_converted.wav"
-    audio = AudioSegment.from_file(input_path)
-    audio = audio.set_channels(1).set_frame_rate(16000).set_sample_width(2)   # mono, 16 kHz, 16-bit
-    audio.export(output_path, format="wav")
+    command = [
+        "ffmpeg", "-y",            # -y: overwrite the output if it exists
+        "-i", input_path,          # input file
+        "-vn",                     # drop the video, keep only audio
+        "-ac", "1",                # mono
+        "-ar", "16000",            # 16 kHz (what Whisper uses)
+        "-c:a", "pcm_s16le",       # 16-bit WAV
+        output_path,
+    ]
+    result = subprocess.run(command, capture_output=True, text=True)
+    if result.returncode != 0:
+        raise RuntimeError(f"Could not convert the audio: {result.stderr[-300:]}")
     return output_path
 
 

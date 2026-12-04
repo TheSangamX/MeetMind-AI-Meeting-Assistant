@@ -1,5 +1,6 @@
 # ── MeetMind ── requirements.txt ─────────────────────────────────────────────
-# Python >= 3.12  ·  FFmpeg must be installed separately (Windows: winget install ffmpeg)
+# This file is used by Streamlit Community Cloud (local development uses pyproject.toml via `uv sync`).
+# Python 3.12  ·  FFmpeg comes from packages.txt on the cloud (Windows: winget install ffmpeg)
 
 # ── Audio / Video input ──────────────────────────────────────────────────────
 yt-dlp[default]            # YouTube download + JS challenge solver (needs Deno installed)
@@ -9,7 +10,6 @@ audioop-lts; python_version >= "3.13"   # pydub needs this on Python 3.13+
 # ── Speech-to-Text ───────────────────────────────────────────────────────────
 groq                       # Groq Whisper API (default English engine)
 requests                   # Sarvam AI API calls (Hinglish / Hindi)
-openai-whisper             # Local Whisper (optional, ENGLISH_ENGINE=local)  ⚠️ remove before deployment
 
 # ── LLM (LangChain + Groq) ───────────────────────────────────────────────────
 langchain                  # init_chat_model
@@ -20,13 +20,11 @@ langchain-text-splitters   # Split long transcripts into chunks
 # ── RAG pipeline ─────────────────────────────────────────────────────────────
 langchain-chroma           # LangChain <-> Chroma bridge
 chromadb                   # In-memory vector store
-langchain-huggingface      # Local embeddings (default, EMBEDDING_PROVIDER=huggingface)
-sentence-transformers      # Runs the all-MiniLM-L6-v2 embedding model
-langchain-google-genai     # Gemini embeddings (optional, EMBEDDING_PROVIDER=gemini)
+langchain-google-genai     # Gemini embeddings (cloud uses EMBEDDING_PROVIDER=gemini, no torch needed)
+# Local only (not installed on the cloud): openai-whisper, langchain-huggingface, sentence-transformers
 
 # ── Streamlit UI ─────────────────────────────────────────────────────────────
 streamlit
-watchdog                   # Faster auto-reload while coding
 
 # ── Export ───────────────────────────────────────────────────────────────────
 fpdf2                      # PDF report (coming on Friday)
